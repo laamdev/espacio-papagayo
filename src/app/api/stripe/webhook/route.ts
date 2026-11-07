@@ -24,7 +24,9 @@ export async function POST(request: Request) {
 			secret,
 		);
 	} catch (error) {
-		console.error("Firma de webhook de Stripe no válida", error);
+		// Solo el mensaje: el error incluye el payload, con datos del cliente.
+		const message = error instanceof Error ? error.message : String(error);
+		console.error("Firma de webhook de Stripe no válida:", message);
 		return new Response("Firma no válida", { status: 400 });
 	}
 
