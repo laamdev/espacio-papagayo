@@ -148,14 +148,19 @@ async function Progress() {
 }
 
 function statusValue(status: CampaignStatus, now: Date) {
-	if (status === "upcoming")
-		return shortDate.format(new Date(campaign.startsAt));
+	if (status === "upcoming") {
+		return campaign.startsAt
+			? shortDate.format(new Date(campaign.startsAt))
+			: "Próximamente";
+	}
 	if (status === "closed") return "Cerrada";
-	return getDaysLeft(now);
+	return getDaysLeft(now) ?? "—";
 }
 
 function statusCaption(status: CampaignStatus, now: Date) {
-	if (status === "upcoming") return "fecha de inicio";
+	if (status === "upcoming") {
+		return campaign.startsAt ? "fecha de inicio" : "fecha por anunciar";
+	}
 	if (status === "closed") return "campaña terminada";
 	return getDaysLeft(now) === 1 ? "día restante" : "días restantes";
 }

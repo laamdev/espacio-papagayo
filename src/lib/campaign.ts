@@ -22,8 +22,9 @@ const campaignSchema = z.object({
 	summary: z.string(),
 	/** Objetivo en euros. */
 	goal: z.number().int().positive(),
-	startsAt: z.iso.datetime({ offset: true }),
-	endsAt: z.iso.datetime({ offset: true }),
+	/** Sin fecha de inicio la campaña se anuncia como «Próximamente». */
+	startsAt: z.iso.datetime({ offset: true }).nullable(),
+	endsAt: z.iso.datetime({ offset: true }).nullable(),
 	/** Aportaciones recibidas fuera de la web (en euros), para la barra. */
 	offlineAmount: z.number().int().nonnegative(),
 	offlineBackers: z.number().int().nonnegative(),
@@ -52,8 +53,9 @@ export const campaign: Campaign = campaignSchema.parse({
 	summary:
 		"Preventa de piezas fabricadas en el taller para financiar la apertura de Espacio Papagayo. Las recompensas se entregan a partir de enero de 2027.",
 	goal: 10000,
-	startsAt: "2026-11-27T00:00:00+01:00",
-	endsAt: "2026-12-21T23:59:59+01:00",
+	// Fechas por cerrar: sin ellas la campaña no admite pagos.
+	startsAt: null,
+	endsAt: null,
 	offlineAmount: 0,
 	offlineBackers: 0,
 	freeAmount: { min: 5, max: 5000 },
@@ -94,12 +96,16 @@ export type CampaignStatus = "upcoming" | "open" | "closed";
 
 export function getCampaignStatus(now: Date): CampaignStatus {
 	if (process.env.CAMPAIGN_FORCE_OPEN === "true") return "open";
-	if (now < new Date(campaign.startsAt)) return "upcoming";
-	if (now > new Date(campaign.endsAt)) return "closed";
+	if (!campaign.startsAt || now < new Date(campaign.startsAt)) {
+		return "upcoming";
+	}
+	if (campaign.endsAt && now > new Date(campaign.endsAt)) return "closed";
 	return "open";
 }
 
+/** Días que quedan hasta el cierre; `null` si no hay fecha de cierre. */
 export function getDaysLeft(now: Date) {
+	if (!campaign.endsAt) return null;
 	const ms = new Date(campaign.endsAt).getTime() - now.getTime();
 	return Math.max(0, Math.ceil(ms / 86_400_000));
 }
