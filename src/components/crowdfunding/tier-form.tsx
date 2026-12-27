@@ -28,7 +28,7 @@ export function TierForm({
 			<input type="hidden" name="tierId" value={tierId} />
 			{freeAmount && (
 				<label className="flex flex-col gap-1.5 text-sm">
-					<span className="text-muted-foreground">Importe (€)</span>
+					<span className="tw-meta">Importe (€)</span>
 					<input
 						type="number"
 						name="amount"
@@ -40,7 +40,7 @@ export function TierForm({
 						placeholder={`Desde ${freeAmount.min} €`}
 						disabled={disabled}
 						aria-describedby={state.error ? errorId : undefined}
-						className="h-10 rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+						className="h-13 rounded-full border-[3px] border-current bg-transparent px-5 text-base font-bold outline-none placeholder:text-current/60 focus-visible:ring-3 focus-visible:ring-current/40 disabled:opacity-50"
 					/>
 				</label>
 			)}
@@ -48,12 +48,12 @@ export function TierForm({
 				type="submit"
 				size="lg"
 				disabled={disabled || pending}
-				className="h-11 text-base"
+				className="h-13 border-(--tile-ink) bg-(--tile-ink) text-base text-(--tile-paper) uppercase hover:bg-transparent hover:text-(--tile-ink)"
 			>
 				{pending ? "Abriendo el pago…" : label}
 			</Button>
 			{state.error && (
-				<p id={errorId} role="alert" className="text-sm text-destructive">
+				<p id={errorId} role="alert" className="text-sm font-bold">
 					{state.error}
 				</p>
 			)}

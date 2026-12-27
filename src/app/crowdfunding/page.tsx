@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Logotype } from "@/components/brand/logo";
+import { SiteFooter } from "@/components/brand/site-footer";
+import { Wave } from "@/components/brand/wave";
 import { TierForm } from "@/components/crowdfunding/tier-form";
 import {
 	type CampaignStatus,
@@ -12,6 +16,7 @@ import {
 	type Tier,
 } from "@/lib/campaign";
 import { getCampaignProgress } from "@/lib/campaign-progress";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
 	title: campaign.name,
@@ -28,28 +33,31 @@ const shortDate = new Intl.DateTimeFormat("es-ES", {
 export default function CrowdfundingPage() {
 	return (
 		<main className="flex min-h-[100dvh] flex-col">
-			<header className="bg-primary text-primary-foreground">
-				<div className="mx-auto flex max-w-6xl flex-col gap-12 p-6 lg:gap-16 lg:p-10">
-					<nav className="flex items-center justify-between gap-6">
+			<header className="relative flex flex-col bg-primary text-primary-foreground lg:min-h-[44rem]">
+				<div className="relative z-10 flex flex-1 flex-col justify-between gap-14 p-6 lg:w-[68%] lg:p-10">
+					<nav className="flex items-center gap-6">
 						<Link
 							href="/"
-							className="tw-animation font-serif text-xl font-bold hover:text-primary-foreground/60"
+							className="tw-animation min-w-0 hover:text-primary-foreground/60"
 						>
-							Espacio Papagayo
+							<Logotype
+								variant="inline"
+								className="h-auto w-56 max-w-full lg:w-[19rem]"
+							/>
 						</Link>
 						<Link
 							href="/crowdfunding/condiciones"
-							className="tw-animation text-sm font-medium hover:text-primary-foreground/60"
+							className="tw-meta underline-offset-4 hover:underline"
 						>
 							Condiciones
 						</Link>
 					</nav>
 
 					<div className="flex flex-col gap-6">
-						<h1 className="font-serif text-[clamp(2.75rem,8vw,7rem)] font-bold leading-[0.92] tracking-tight">
+						<h1 className="tw-display text-[clamp(2.9rem,8.6vw,8.5rem)]">
 							{campaign.name}
 						</h1>
-						<p className="max-w-xl text-lg leading-relaxed text-primary-foreground/90">
+						<p className="max-w-xl text-lg font-bold leading-snug">
 							{campaign.summary}
 						</p>
 					</div>
@@ -58,35 +66,54 @@ export default function CrowdfundingPage() {
 						<Progress />
 					</Suspense>
 				</div>
+
+				<div className="relative h-56 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[34%]">
+					<Image
+						src="/images/madera-anillos.webp"
+						alt=""
+						fill
+						priority
+						sizes="(min-width: 1024px) 34vw, 100vw"
+						className="object-cover"
+					/>
+					<Wave
+						direction="horizontal"
+						className="-top-px left-0 h-20 w-full text-primary lg:hidden"
+					/>
+					<Wave
+						direction="vertical"
+						className="-left-px top-0 hidden h-full w-[42%] -scale-x-100 text-primary lg:block"
+					/>
+				</div>
 			</header>
 
 			<section
 				aria-labelledby="recompensas"
-				className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 p-6 lg:p-10"
+				className="flex w-full flex-1 flex-col gap-10 px-6 py-16 lg:px-10 lg:py-24"
 			>
 				<h2
 					id="recompensas"
-					className="font-serif text-4xl font-bold tracking-tight"
+					className="tw-display text-[clamp(2.5rem,12vw,7rem)] text-primary"
 				>
 					Recompensas
 				</h2>
 				<Suspense fallback={<RewardsSkeleton />}>
 					<Rewards />
 				</Suspense>
-			</section>
-
-			<footer className="mx-auto flex w-full max-w-6xl flex-col gap-2 border-t p-6 text-sm text-muted-foreground lg:px-10">
-				<p>Pago seguro con Stripe: tarjeta, Bizum, Apple Pay y Google Pay.</p>
-				<p>
+				<p className="tw-meta text-primary">
+					Pago seguro con Stripe: tarjeta, Bizum, Apple Pay y Google Pay.
+					<br />
 					¿Dudas? Escríbenos a{" "}
 					<a
 						href="mailto:info@espaciopapagayo.com"
-						className="tw-animation font-medium text-foreground hover:text-primary"
+						className="underline underline-offset-4 hover:no-underline"
 					>
 						info@espaciopapagayo.com
 					</a>
 				</p>
-			</footer>
+			</section>
+
+			<SiteFooter />
 		</main>
 	);
 }
@@ -103,25 +130,21 @@ async function Progress() {
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
 				<p className="flex flex-wrap items-baseline gap-x-3">
-					<span className="font-serif text-5xl font-bold tabular-nums lg:text-6xl">
+					<span className="tw-display text-6xl lg:text-8xl">
 						{formatCents(raised)}
 					</span>
-					<span className="text-primary-foreground/70">
-						de {formatCents(goal)}
-					</span>
+					<span className="tw-meta">de {formatCents(goal)}</span>
 				</p>
 				<dl className="flex gap-10">
 					<div className="flex flex-col-reverse">
-						<dt className="text-sm text-primary-foreground/70">
+						<dt className="tw-meta">
 							{backers === 1 ? "aportación" : "aportaciones"}
 						</dt>
-						<dd className="text-2xl font-bold tabular-nums">{backers}</dd>
+						<dd className="font-display text-3xl font-black">{backers}</dd>
 					</div>
 					<div className="flex flex-col-reverse">
-						<dt className="text-sm text-primary-foreground/70">
-							{statusCaption(status, now)}
-						</dt>
-						<dd className="text-2xl font-bold tabular-nums">
+						<dt className="tw-meta">{statusCaption(status, now)}</dt>
+						<dd className="font-display text-3xl font-black">
 							{statusValue(status, now)}
 						</dd>
 					</div>
@@ -133,16 +156,14 @@ async function Progress() {
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={percent}
-				className="h-3 overflow-hidden rounded-full bg-primary-foreground/20"
+				className="h-10 overflow-hidden rounded-full border-4 border-primary-foreground p-1"
 			>
 				<div
 					className="h-full rounded-full bg-primary-foreground transition-[width] duration-700"
 					style={{ width: `${Math.min(percent, 100)}%` }}
 				/>
 			</div>
-			<p className="text-sm text-primary-foreground/70">
-				{percent} % del objetivo
-			</p>
+			<p className="tw-meta">{percent} % del objetivo</p>
 		</div>
 	);
 }
@@ -182,27 +203,32 @@ async function Rewards() {
 				return (
 					<li
 						key={tier.id}
-						className="flex flex-col justify-between gap-8 rounded-xl border bg-card p-6"
+						className={cn(
+							"flex min-h-96 flex-col justify-between gap-10 rounded-[2.5rem] bg-(--tile-paper) p-7 text-(--tile-ink) lg:rounded-[3.5rem] lg:p-9",
+							tileTone(tier),
+						)}
 					>
-						<div className="flex flex-col gap-3">
-							<span className="text-sm text-muted-foreground tabular-nums">
-								{String(index + 1).padStart(2, "0")}
-							</span>
-							<h3 className="text-2xl font-bold leading-tight">{tier.name}</h3>
-							<p className="font-serif text-3xl font-bold text-primary">
+						<div className="flex flex-col gap-4">
+							<div className="flex items-center justify-between gap-4">
+								<span className="tw-pill px-3 text-sm">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								{left !== undefined && (
+									<span className="tw-meta">
+										{soldOut ? "Agotada" : `Quedan ${left} de ${tier.stock}`}
+									</span>
+								)}
+							</div>
+							<h3 className="text-xl font-extrabold uppercase leading-tight">
+								{tier.name}
+							</h3>
+							<p className="tw-display text-[clamp(3rem,5vw,5rem)]">
 								{tier.price === undefined
 									? "Importe libre"
 									: formatCents(tier.price * 100)}
 							</p>
 							{tier.description && (
-								<p className="leading-relaxed text-muted-foreground">
-									{tier.description}
-								</p>
-							)}
-							{left !== undefined && (
-								<p className="text-sm font-medium">
-									{soldOut ? "Agotada" : `Quedan ${left} de ${tier.stock}`}
-								</p>
+								<p className="font-bold leading-snug">{tier.description}</p>
 							)}
 						</div>
 						<TierForm
@@ -220,6 +246,17 @@ async function Rewards() {
 	);
 }
 
+/** Azul para casi todas; blanco y negro, los acentos, para las singulares. */
+function tileTone(tier: Tier) {
+	if (tier.price === undefined) {
+		return "[--tile-ink:var(--ep-cream)] [--tile-paper:var(--ep-black)]";
+	}
+	if (tier.id === "edicion-especial") {
+		return "[--tile-ink:var(--ep-blue)] [--tile-paper:var(--ep-white)]";
+	}
+	return "[--tile-ink:var(--ep-cream)] [--tile-paper:var(--ep-blue)]";
+}
+
 function buttonLabel(tier: Tier, status: CampaignStatus, soldOut: boolean) {
 	if (status === "upcoming") return "Próximamente";
 	if (status === "closed") return "Campaña cerrada";
@@ -230,9 +267,9 @@ function buttonLabel(tier: Tier, status: CampaignStatus, soldOut: boolean) {
 function ProgressSkeleton() {
 	return (
 		<div className="flex animate-pulse flex-col gap-4" aria-hidden>
-			<div className="h-14 w-64 rounded-lg bg-primary-foreground/15" />
-			<div className="h-3 rounded-full bg-primary-foreground/15" />
-			<div className="h-4 w-28 rounded bg-primary-foreground/15" />
+			<div className="h-16 w-64 rounded-full bg-primary-foreground/15" />
+			<div className="h-8 rounded-full bg-primary-foreground/15" />
+			<div className="h-4 w-28 rounded-full bg-primary-foreground/15" />
 		</div>
 	);
 }
@@ -241,7 +278,10 @@ function RewardsSkeleton() {
 	return (
 		<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
 			{campaign.tiers.map((tier) => (
-				<li key={tier.id} className="h-72 animate-pulse rounded-xl bg-muted" />
+				<li
+					key={tier.id}
+					className="h-96 animate-pulse rounded-[2.5rem] bg-primary/15 lg:rounded-[3.5rem]"
+				/>
 			))}
 		</ul>
 	);

@@ -1,98 +1,27 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Fragment_Mono, Gabarito, Nunito } from "next/font/google";
+import { introScript } from "@/components/brand/intro-state";
 import "./globals.css";
 
-const sans = localFont({
-	src: [
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-25Th.woff2",
-			weight: "100",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-26ThIt.woff2",
-			weight: "100",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-35XLt.woff2",
-			weight: "200",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-36XLtIt.woff2",
-			weight: "200",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-45Lt.woff2",
-			weight: "300",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-46LtIt.woff2",
-			weight: "300",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-55Rg.woff2",
-			weight: "400",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-56It.woff2",
-			weight: "400",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-65Md.woff2",
-			weight: "500",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-66MdIt.woff2",
-			weight: "500",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-75Bd.woff2",
-			weight: "700",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-76BdIt.woff2",
-			weight: "700",
-			style: "italic",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-95Blk.woff2",
-			weight: "900",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/neue-haas-grotesk/display/NHaasGroteskDSPro-96BlkIt.woff2",
-			weight: "900",
-			style: "italic",
-		},
-	],
+// La marca usa NEWAKE (titulares) y Gotham Rounded Bold (secundaria), las dos de
+// pago. Mientras no haya licencia web van las libres más parecidas; para poner las
+// buenas basta con cambiar `display` y `sans` por `localFont`.
+const display = Gabarito({
+	subsets: ["latin"],
+	variable: "--font-display",
+	display: "swap",
+});
+
+const sans = Nunito({
+	subsets: ["latin"],
 	variable: "--font-sans",
 	display: "swap",
 });
 
-const serif = localFont({
-	src: [
-		{
-			path: "../../public/fonts/voyage/voyage-regular.woff2",
-			weight: "400",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/voyage/voyage-bold.woff2",
-			weight: "700",
-			style: "normal",
-		},
-	],
-	variable: "--font-serif",
+const mono = Fragment_Mono({
+	subsets: ["latin"],
+	weight: "400",
+	variable: "--font-mono",
 	display: "swap",
 });
 
@@ -129,9 +58,9 @@ export const metadata: Metadata = {
 		description: DESCRIPTION,
 		images: [
 			{
-				url: "/images/cover.webp",
-				width: 960,
-				height: 960,
+				url: "/images/og.jpg",
+				width: 1200,
+				height: 630,
 				alt: "Espacio Papagayo",
 			},
 		],
@@ -140,7 +69,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: "Espacio Papagayo",
 		description: DESCRIPTION,
-		images: ["/images/cover.webp"],
+		images: ["/images/og.jpg"],
 	},
 	robots: {
 		index: true,
@@ -155,6 +84,10 @@ export const metadata: Metadata = {
 	},
 };
 
+export const viewport: Viewport = {
+	themeColor: "#0047bb",
+};
+
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Organization",
@@ -163,7 +96,7 @@ const jsonLd = {
 	description: DESCRIPTION,
 	url: SITE_URL,
 	email: "info@espaciopapagayo.com",
-	logo: `${SITE_URL}/images/cover.webp`,
+	logo: `${SITE_URL}/web-app-manifest-512x512.png`,
 	image: `${SITE_URL}/images/cover.webp`,
 	founder: {
 		"@type": "Organization",
@@ -181,9 +114,15 @@ export default function RootLayout({
 	return (
 		<html
 			lang="es"
-			className={`${sans.variable} ${serif.variable} h-full font-sans antialiased`}
+			// El script de la intro añade data-intro a <html> antes de hidratar.
+			suppressHydrationWarning
+			className={`${display.variable} ${sans.variable} ${mono.variable} h-full font-sans antialiased`}
 		>
 			<body className="flex min-h-full flex-col">
+				<script
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: static script that must run before first paint
+					dangerouslySetInnerHTML={{ __html: introScript }}
+				/>
 				<script
 					type="application/ld+json"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data must be serialized into a script tag

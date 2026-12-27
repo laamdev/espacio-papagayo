@@ -10,10 +10,10 @@
   --font-sans:
     var(--font-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif:
-    var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
-  --font-heading: var(--font-serif);
+  --font-mono:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-display), var(--font-sans), sans-serif;
+  --font-heading: var(--font-display);
 
   --container-padding: 2rem;
   --container-max-width: 1400px;
@@ -21,6 +21,7 @@
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-spin-slow: spin-slow 16s linear infinite;
+  --animate-bird-step: bird-step 1s step-end infinite;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -60,73 +61,67 @@
 }
 
 :root {
-	/* Stone neutrals + blue-800 accent (Juan Serrano Studio design system) */
-	--background: oklch(0.97 0.001 106.424); /* stone-100 */
-	--foreground: oklch(0.216 0.006 56.043); /* stone-900 */
-	--card: oklch(0.985 0.001 106.423); /* stone-50 */
-	--card-foreground: oklch(0.216 0.006 56.043); /* stone-900 */
-	--popover: oklch(0.985 0.001 106.423); /* stone-50 */
-	--popover-foreground: oklch(0.216 0.006 56.043); /* stone-900 */
-	--primary: oklch(0.424 0.199 265.638); /* blue-800 */
-	--primary-foreground: oklch(0.985 0.001 106.423); /* stone-50 */
-	--secondary: oklch(0.923 0.003 48.717); /* stone-200 #e7e5e4 */
-	--secondary-foreground: oklch(0.216 0.006 56.043); /* stone-900 */
-	--muted: oklch(0.923 0.003 48.717); /* stone-200 */
-	--muted-foreground: oklch(0.553 0.013 58.071); /* stone-500 */
-	--accent: oklch(0.923 0.003 48.717); /* stone-200 */
-	--accent-foreground: oklch(0.424 0.199 265.638); /* blue-800 */
+	/* Paleta de marca (01_Colores_EP.pdf). Proporción de la fase de diseño:
+	   60 % azul, 30 % crema, 5 % negro y 5 % blanco. */
+	--ep-blue: #0047bb; /* Pantone 2728 C */
+	--ep-cream: #f6f4e6; /* Pantone P 1-2 C */
+	--ep-white: #ffffff;
+	--ep-black: #000000;
+
+	--background: var(--ep-cream);
+	--foreground: var(--ep-black);
+	--card: var(--ep-white);
+	--card-foreground: var(--ep-black);
+	--popover: var(--ep-white);
+	--popover-foreground: var(--ep-black);
+	--primary: var(--ep-blue);
+	--primary-foreground: var(--ep-cream);
+	--secondary: color-mix(in srgb, var(--ep-blue) 10%, var(--ep-cream));
+	--secondary-foreground: var(--ep-blue);
+	--muted: color-mix(in srgb, var(--ep-blue) 8%, var(--ep-cream));
+	--muted-foreground: color-mix(in srgb, var(--ep-black) 65%, var(--ep-cream));
+	--accent: var(--secondary);
+	--accent-foreground: var(--ep-blue);
 	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.869 0.005 56.366); /* stone-300 */
-	--input: oklch(0.869 0.005 56.366); /* stone-300 */
-	--ring: oklch(0.424 0.199 265.638); /* blue-800 */
-	--chart-1: oklch(0.424 0.199 265.638); /* blue-800 */
-	--chart-2: oklch(0.553 0.013 58.071); /* stone-500 */
-	--chart-3: oklch(0.444 0.011 73.639); /* stone-600 */
-	--chart-4: oklch(0.374 0.01 67.558); /* stone-700 */
-	--chart-5: oklch(0.268 0.007 34.298); /* stone-800 */
-	--radius: 0.625rem;
-	--sidebar: oklch(0.985 0.001 106.423); /* stone-50 */
-	--sidebar-foreground: oklch(0.216 0.006 56.043); /* stone-900 */
-	--sidebar-primary: oklch(0.424 0.199 265.638); /* blue-800 */
-	--sidebar-primary-foreground: oklch(0.985 0.001 106.423); /* stone-50 */
-	--sidebar-accent: oklch(0.923 0.003 48.717); /* stone-200 */
-	--sidebar-accent-foreground: oklch(0.424 0.199 265.638); /* blue-800 */
-	--sidebar-border: oklch(0.869 0.005 56.366); /* stone-300 */
-	--sidebar-ring: oklch(0.424 0.199 265.638); /* blue-800 */
+	--border: color-mix(in srgb, var(--ep-blue) 25%, var(--ep-cream));
+	--input: var(--ep-blue);
+	--ring: var(--ep-blue);
+	--chart-1: var(--ep-blue);
+	--chart-2: color-mix(in srgb, var(--ep-blue) 75%, var(--ep-cream));
+	--chart-3: color-mix(in srgb, var(--ep-blue) 50%, var(--ep-cream));
+	--chart-4: color-mix(in srgb, var(--ep-blue) 25%, var(--ep-cream));
+	--chart-5: var(--ep-black);
+	--radius: 1rem;
+	--sidebar: var(--card);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
 }
 
+/* Versión en negativo de la marca: blanco sobre negro. */
 .dark {
-	--background: oklch(0.147 0.004 49.25); /* stone-950 */
-	--foreground: oklch(0.97 0.001 106.424); /* stone-100 */
-	--card: oklch(0.216 0.006 56.043); /* stone-900 */
-	--card-foreground: oklch(0.97 0.001 106.424); /* stone-100 */
-	--popover: oklch(0.216 0.006 56.043); /* stone-900 */
-	--popover-foreground: oklch(0.97 0.001 106.424); /* stone-100 */
-	--primary: oklch(0.623 0.214 259.815); /* blue-500 */
-	--primary-foreground: oklch(0.147 0.004 49.25); /* stone-950 */
-	--secondary: oklch(0.268 0.007 34.298); /* stone-800 */
-	--secondary-foreground: oklch(0.97 0.001 106.424); /* stone-100 */
-	--muted: oklch(0.268 0.007 34.298); /* stone-800 */
-	--muted-foreground: oklch(0.709 0.01 56.259); /* stone-400 */
-	--accent: oklch(0.268 0.007 34.298); /* stone-800 */
-	--accent-foreground: oklch(0.623 0.214 259.815); /* blue-500 */
+	--background: var(--ep-black);
+	--foreground: var(--ep-white);
+	--card: #141414;
+	--card-foreground: var(--ep-white);
+	--popover: #141414;
+	--popover-foreground: var(--ep-white);
+	--primary: var(--ep-white);
+	--primary-foreground: var(--ep-black);
+	--secondary: #262626;
+	--secondary-foreground: var(--ep-white);
+	--muted: #262626;
+	--muted-foreground: #a3a3a3;
+	--accent: #262626;
+	--accent-foreground: var(--ep-white);
 	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.623 0.214 259.815); /* blue-500 */
-	--chart-1: oklch(0.623 0.214 259.815); /* blue-500 */
-	--chart-2: oklch(0.709 0.01 56.259); /* stone-400 */
-	--chart-3: oklch(0.553 0.013 58.071); /* stone-500 */
-	--chart-4: oklch(0.444 0.011 73.639); /* stone-600 */
-	--chart-5: oklch(0.374 0.01 67.558); /* stone-700 */
-	--sidebar: oklch(0.216 0.006 56.043); /* stone-900 */
-	--sidebar-foreground: oklch(0.97 0.001 106.424); /* stone-100 */
-	--sidebar-primary: oklch(0.623 0.214 259.815); /* blue-500 */
-	--sidebar-primary-foreground: oklch(0.147 0.004 49.25); /* stone-950 */
-	--sidebar-accent: oklch(0.268 0.007 34.298); /* stone-800 */
-	--sidebar-accent-foreground: oklch(0.623 0.214 259.815); /* blue-500 */
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.623 0.214 259.815); /* blue-500 */
+	--border: rgb(255 255 255 / 15%);
+	--input: rgb(255 255 255 / 30%);
+	--ring: var(--ep-white);
 }
 
 @layer base {
@@ -140,8 +135,16 @@
 		@apply font-sans;
 	}
 	::selection {
+		background-color: var(--primary);
+		color: var(--primary-foreground);
+	}
+	.bg-primary ::selection {
 		background-color: var(--primary-foreground);
 		color: var(--primary);
+	}
+	/* La intro ya se ha visto (o no toca): se oculta antes del primer pintado. */
+	html[data-intro="done"] [data-intro-overlay] {
+		display: none;
 	}
 }
 
@@ -163,6 +166,17 @@
 	}
 }
 
+/* Cada fase del papagayo se ve una quinta parte del ciclo (ver BirdLoader). */
+@keyframes bird-step {
+	0% {
+		opacity: 1;
+	}
+	20%,
+	100% {
+		opacity: 0;
+	}
+}
+
 @keyframes spin-slow {
 	to {
 		transform: rotate(360deg);
@@ -172,6 +186,22 @@
 @layer components {
 	.tw-animation {
 		@apply transition duration-300 ease-in-out;
+	}
+
+	/* Titulares: gruesos y apretados, como PAPAGAYO en el logotipo. Con menos
+	   interlineado, las tildes y la Ñ chocan con la línea de arriba. */
+	.tw-display {
+		@apply font-display font-black uppercase leading-none tracking-[-0.03em];
+	}
+
+	/* Datos y direcciones: la mono de las composiciones de marca. */
+	.tw-meta {
+		@apply font-mono text-xs uppercase leading-snug tracking-wide;
+	}
+
+	/* La píldora de «ESPACIO». */
+	.tw-pill {
+		@apply inline-flex w-fit items-center rounded-full border-[3px] border-current px-4 py-1 font-extrabold uppercase leading-tight;
 	}
 
 	* {

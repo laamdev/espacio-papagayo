@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BirdLoader } from "@/components/brand/bird-loader";
+import { Logotype } from "@/components/brand/logo";
+import { Wave } from "@/components/brand/wave";
 import { campaign, formatCents, getTier } from "@/lib/campaign";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 
@@ -17,19 +21,36 @@ export default function ThanksPage({
 	searchParams: SearchParams;
 }) {
 	return (
-		<main className="flex min-h-[100dvh] flex-col bg-primary text-primary-foreground">
-			<div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-12 p-6 lg:p-10">
+		<main className="relative flex min-h-[100dvh] flex-col bg-primary text-primary-foreground">
+			<div className="relative z-10 flex w-full flex-1 flex-col gap-16 p-6 lg:w-[68%] lg:gap-24 lg:p-10">
 				<Link
 					href="/"
-					className="tw-animation w-fit font-serif text-xl font-bold hover:text-primary-foreground/60"
+					className="tw-animation w-fit hover:text-primary-foreground/60"
 				>
-					Espacio Papagayo
+					<Logotype variant="inline" className="h-6 w-auto lg:h-8" />
 				</Link>
 				<Suspense
-					fallback={<p className="text-primary-foreground/70">Cargando…</p>}
+					fallback={<BirdLoader className="my-auto w-32 self-center" />}
 				>
 					<Summary searchParams={searchParams} />
 				</Suspense>
+			</div>
+			<div className="relative h-56 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[34%]">
+				<Image
+					src="/images/madera-anillos.webp"
+					alt=""
+					fill
+					sizes="(min-width: 1024px) 34vw, 100vw"
+					className="object-cover"
+				/>
+				<Wave
+					direction="horizontal"
+					className="-top-px left-0 h-20 w-full lg:hidden text-primary"
+				/>
+				<Wave
+					direction="vertical"
+					className="-left-px top-0 hidden h-full w-[42%] -scale-x-100 text-primary lg:block"
+				/>
 			</div>
 		</main>
 	);
@@ -63,7 +84,7 @@ async function Summary({ searchParams }: { searchParams: SearchParams }) {
 				{email && ` Te hemos enviado el recibo a ${email}.`}
 			</Message>
 
-			<dl className="grid gap-4 border-t border-primary-foreground/20 pt-6 sm:grid-cols-3">
+			<dl className="grid gap-4 border-t-[3px] border-primary-foreground pt-6 sm:grid-cols-3">
 				<Detail label="Recompensa" value={tier?.name ?? "—"} />
 				<Detail
 					label="Importe"
@@ -74,7 +95,7 @@ async function Summary({ searchParams }: { searchParams: SearchParams }) {
 
 			<Link
 				href="/crowdfunding"
-				className="tw-animation w-fit font-bold hover:text-primary-foreground/60"
+				className="tw-pill tw-animation hover:border-primary-foreground hover:bg-primary-foreground hover:text-primary"
 			>
 				Volver a la campaña
 			</Link>
@@ -103,12 +124,8 @@ function Message({
 }) {
 	return (
 		<div className="flex flex-col gap-6">
-			<h1 className="font-serif text-[clamp(2.75rem,8vw,6rem)] font-bold leading-[0.92] tracking-tight">
-				{title}
-			</h1>
-			<p className="max-w-xl text-lg leading-relaxed text-primary-foreground/90">
-				{children}
-			</p>
+			<h1 className="tw-display text-[clamp(2.6rem,7vw,7rem)]">{title}</h1>
+			<p className="max-w-xl text-lg font-bold leading-snug">{children}</p>
 		</div>
 	);
 }
@@ -116,8 +133,8 @@ function Message({
 function Detail({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="flex flex-col gap-1">
-			<dt className="text-sm text-primary-foreground/70">{label}</dt>
-			<dd className="text-xl font-bold">{value}</dd>
+			<dt className="tw-meta">{label}</dt>
+			<dd className="text-xl font-extrabold">{value}</dd>
 		</div>
 	);
 }
