@@ -17,10 +17,10 @@ export default function Home() {
 			{/* Azul y madera, del mosaico de la fase de diseño (pág. 20). */}
 			<section
 				aria-hidden="true"
-				className="grid grid-cols-2 bg-primary text-primary-foreground"
+				className="grid bg-primary sm:grid-cols-2 text-primary-foreground"
 			>
 				<Tile>
-					<Logotype variant="inline" className="h-auto w-[74%]" />
+					<Logotype variant="inline" className="h-auto w-[82%] sm:w-[74%]" />
 				</Tile>
 				<Tile image="/images/madera-anillos.webp">
 					<Bird className="h-[48%] w-auto" />
@@ -40,9 +40,15 @@ function Tile({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className="relative aspect-square overflow-hidden lg:aspect-[3/2]">
+		<div className="relative aspect-[5/3] overflow-hidden sm:aspect-square lg:aspect-[3/2]">
 			{image && (
-				<Image src={image} alt="" fill sizes="50vw" className="object-cover" />
+				<Image
+					src={image}
+					alt=""
+					fill
+					sizes="(min-width: 640px) 50vw, 100vw"
+					className="object-cover"
+				/>
 			)}
 			<div className="absolute inset-0 flex items-center justify-center">
 				{children}
