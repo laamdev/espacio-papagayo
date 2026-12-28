@@ -13,6 +13,7 @@ import {
 	formatCents,
 	getCampaignStatus,
 	getDaysLeft,
+	isCampaignAnnounced,
 	type Tier,
 } from "@/lib/campaign";
 import { getCampaignProgress } from "@/lib/campaign-progress";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 	title: campaign.name,
 	description: campaign.summary,
 	alternates: { canonical: "/crowdfunding" },
+	...(!isCampaignAnnounced && { robots: { index: false } }),
 };
 
 const shortDate = new Intl.DateTimeFormat("es-ES", {

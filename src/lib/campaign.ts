@@ -92,6 +92,9 @@ export const campaign: Campaign = campaignSchema.parse({
 	],
 });
 
+/** Sin fecha de inicio la campaña es provisional y se oculta a los buscadores. */
+export const isCampaignAnnounced = campaign.startsAt !== null;
+
 export type CampaignStatus = "upcoming" | "open" | "closed";
 
 export function getCampaignStatus(now: Date): CampaignStatus {

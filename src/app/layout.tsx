@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fragment_Mono, Gabarito, Nunito } from "next/font/google";
 import { introScript } from "@/components/brand/intro-state";
+import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
 // La marca usa NEWAKE (titulares) y Gotham Rounded Bold (secundaria), las dos de
@@ -25,85 +26,40 @@ const mono = Fragment_Mono({
 	display: "swap",
 });
 
-const SITE_URL = "https://espaciopapagayo.com";
-const DESCRIPTION =
-	"Espacio colaborativo de diseño y producción de proyectos en madera";
-
+// Cada página pone su título, su descripción y su canonical; Next los copia a la
+// tarjeta para compartir si aquí no se fijan.
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "Espacio Papagayo",
-		template: "%s | Espacio Papagayo",
+		default: site.name,
+		template: `%s | ${site.name}`,
 	},
-	description: DESCRIPTION,
-	applicationName: "Espacio Papagayo",
-	keywords: [
-		"Espacio Papagayo",
-		"diseño en madera",
-		"carpintería",
-		"ebanistería",
-		"muebles a medida",
-		"Madrid",
-	],
+	description: site.description,
+	applicationName: site.name,
 	authors: [{ name: "Juan Serrano Studio", url: "https://juanserrano.studio" }],
-	alternates: {
-		canonical: SITE_URL,
-	},
 	openGraph: {
 		type: "website",
 		locale: "es_ES",
-		url: SITE_URL,
-		siteName: "Espacio Papagayo",
-		title: "Espacio Papagayo",
-		description: DESCRIPTION,
+		siteName: site.name,
 		images: [
 			{
 				url: "/images/og.jpg",
 				width: 1200,
 				height: 630,
-				alt: "Espacio Papagayo",
+				alt: "Logotipo de Espacio Papagayo junto a un corte de madera",
 			},
 		],
 	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Espacio Papagayo",
-		description: DESCRIPTION,
-		images: ["/images/og.jpg"],
-	},
+	twitter: { card: "summary_large_image" },
 	robots: {
-		index: true,
-		follow: true,
-		googleBot: {
-			index: true,
-			follow: true,
-			"max-image-preview": "large",
-			"max-snippet": -1,
-			"max-video-preview": -1,
-		},
+		"max-image-preview": "large",
+		"max-snippet": -1,
+		"max-video-preview": -1,
 	},
 };
 
 export const viewport: Viewport = {
 	themeColor: "#0047bb",
-};
-
-const jsonLd = {
-	"@context": "https://schema.org",
-	"@type": "Organization",
-	name: "Espacio Papagayo",
-	alternateName: "@espaciopapagayo",
-	description: DESCRIPTION,
-	url: SITE_URL,
-	email: "info@espaciopapagayo.com",
-	logo: `${SITE_URL}/web-app-manifest-512x512.png`,
-	image: `${SITE_URL}/images/cover.webp`,
-	founder: {
-		"@type": "Organization",
-		name: "Juan Serrano Studio",
-		url: "https://juanserrano.studio",
-	},
-	sameAs: ["https://www.instagram.com/espaciopapagayo/"],
 };
 
 export default function RootLayout({
@@ -122,11 +78,6 @@ export default function RootLayout({
 				<script
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: static script that must run before first paint
 					dangerouslySetInnerHTML={{ __html: introScript }}
-				/>
-				<script
-					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data must be serialized into a script tag
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
 				{children}
 			</body>

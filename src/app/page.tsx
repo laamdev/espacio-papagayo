@@ -1,17 +1,31 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Bird, Logotype } from "@/components/brand/logo";
 import { SiteFooter } from "@/components/brand/site-footer";
 import { Hero } from "@/components/home/hero";
+import { businessJsonLd, site } from "@/lib/site";
+
+export const metadata: Metadata = {
+	title: { absolute: site.title },
+	alternates: { canonical: "/" },
+};
 
 export default function Home() {
 	return (
 		<main>
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data must be serialized into a script tag
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+				}}
+			/>
 			<Hero />
 
 			<section className="bg-background px-6 py-24 text-primary lg:px-10 lg:py-40">
-				<p className="tw-display max-w-[14em] text-balance text-[clamp(2.4rem,7.4vw,8rem)]">
+				<h2 className="tw-display max-w-[14em] text-balance text-[clamp(2.4rem,7.4vw,8rem)]">
 					Espacio colaborativo de diseño y producción de proyectos en madera.
-				</p>
+				</h2>
 			</section>
 
 			{/* Azul y madera, del mosaico de la fase de diseño (pág. 20). */}
