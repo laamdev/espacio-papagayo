@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Bird } from "./logo";
+import { Logotype } from "./logo";
 
 const tabs = [
 	{
@@ -47,8 +47,11 @@ export function SiteFooter() {
 				</a>
 			))}
 			<div className="flex items-end justify-between gap-6 p-6 pt-12 lg:flex-1 lg:flex-col lg:p-10">
-				<Bird className="w-20 lg:w-28" />
-				<p className="tw-meta text-right">
+				<Logotype
+					variant="isotype"
+					className="h-auto w-36 min-w-0 lg:w-full lg:max-w-60"
+				/>
+				<p className="tw-meta shrink-0 text-right">
 					C/ Papagayo Nº16
 					<br />
 					©2026 (Carabanchel)

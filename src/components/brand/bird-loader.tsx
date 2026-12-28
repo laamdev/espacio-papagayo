@@ -3,6 +3,8 @@ import { birdFrames } from "./bird-frames";
 import { BIRD_FINAL, birdPathAt } from "./bird-morph";
 
 const DURATION = 1.1;
+// Sin la mancha: del boceto al logo.
+const phases = birdFrames.slice(0, BIRD_FINAL + 1);
 
 /**
  * Indicador de carga: las fases del dibujo, del boceto al logo, en bucle. Va solo
@@ -13,7 +15,7 @@ export function BirdLoader({ className }: { className?: string }) {
 	return (
 		<div role="status" className={cn("w-24", className)}>
 			<svg aria-hidden="true" viewBox="0 17 172 185" fill="currentColor">
-				{birdFrames.map((_, step) => {
+				{phases.map((_, step) => {
 					const d = birdPathAt(step);
 					return (
 						<path
@@ -26,7 +28,7 @@ export function BirdLoader({ className }: { className?: string }) {
 							style={{
 								animationDuration: `${DURATION}s`,
 								// El milisegundo evita que dos fases coincidan en el cambio.
-								animationDelay: `${(step / birdFrames.length - 1) * DURATION - 0.001}s`,
+								animationDelay: `${(step / phases.length - 1) * DURATION - 0.001}s`,
 							}}
 						/>
 					);

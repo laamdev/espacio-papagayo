@@ -1,18 +1,21 @@
 import { birdFrames } from "./bird-frames";
 import { birdPath } from "./logo-paths";
 
-/** Último paso del morph: el símbolo definitivo. */
-export const BIRD_FINAL = birdFrames.length - 1;
+/** Pasos del morph: papagayo detallado, símbolo definitivo y mancha. */
+export const BIRD_DETAILED = 0;
+export const BIRD_FINAL = 4;
+export const BIRD_BLOB = 5;
 
 /**
- * Silueta en un punto del morph, de 0 (papagayo detallado) a `BIRD_FINAL`.
- * Al llegar al final devuelve el trazado original del logo, no la interpolación.
+ * Silueta en un punto del morph, entre `BIRD_DETAILED` y `BIRD_BLOB`. En
+ * `BIRD_FINAL` devuelve el trazado original del logo, no la interpolación.
  */
 export function birdPathAt(progress: number) {
-	if (progress >= BIRD_FINAL) return birdPath;
+	if (progress === BIRD_FINAL) return birdPath;
 
-	const step = Math.max(0, Math.floor(progress));
-	const mix = Math.max(0, progress) - step;
+	const clamped = Math.min(Math.max(progress, BIRD_DETAILED), BIRD_BLOB);
+	const step = Math.min(Math.floor(clamped), BIRD_BLOB - 1);
+	const mix = clamped - step;
 	const from = birdFrames[step];
 	const to = birdFrames[step + 1];
 

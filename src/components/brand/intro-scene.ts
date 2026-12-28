@@ -1,11 +1,11 @@
-import { birdPathAt } from "./bird-morph";
+import { BIRD_BLOB, birdPathAt } from "./bird-morph";
 import { pieces } from "./logo-pieces";
 
 type Place = { x: number; y: number; scale: number };
 
 /** Progreso de cada tramo de la intro. */
 export type Scene = {
-	/** 0 → `BIRD_FINAL`: del papagayo detallado al símbolo. */
+	/** `BIRD_BLOB` → `BIRD_DETAILED` → `BIRD_FINAL`: mancha, papagayo y símbolo. */
 	morph: number;
 	/** 0 → 1: el símbolo pasa del centro a su sitio en el isotipo. */
 	settle: number;
@@ -20,7 +20,7 @@ export type Scene = {
 };
 
 export const initialScene: Scene = {
-	morph: 0,
+	morph: BIRD_BLOB,
 	settle: 0,
 	open: 0,
 	slide: 0,
@@ -28,7 +28,7 @@ export const initialScene: Scene = {
 	landing: { x: 556, y: 420, scale: 1 },
 };
 
-const START_SCALE = 1.9;
+const START_SCALE = 2.6;
 // Centro del pájaro dentro del isotipo y centro del logotipo.
 const BIRD_CENTER = { x: 85, y: 109 };
 const STAGE_CENTER = { x: 556.75, y: 149 };

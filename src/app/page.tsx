@@ -14,17 +14,11 @@ export default function Home() {
 				</p>
 			</section>
 
-			{/* Mosaico de madera y azul (fase de diseño, pág. 20). */}
+			{/* Azul y madera, del mosaico de la fase de diseño (pág. 20). */}
 			<section
 				aria-hidden="true"
 				className="grid grid-cols-2 bg-primary text-primary-foreground"
 			>
-				<Tile image="/images/madera-veta.webp">
-					<Logotype variant="inline" className="h-auto w-[74%]" />
-				</Tile>
-				<Tile>
-					<Bird className="h-[48%] w-auto" />
-				</Tile>
 				<Tile>
 					<Logotype variant="inline" className="h-auto w-[74%]" />
 				</Tile>

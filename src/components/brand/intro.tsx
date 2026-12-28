@@ -2,7 +2,7 @@
 
 import { motionValue, useAnimate } from "motion/react";
 import { type RefObject, useEffect, useState } from "react";
-import { BIRD_FINAL } from "./bird-morph";
+import { BIRD_BLOB, BIRD_DETAILED, BIRD_FINAL } from "./bird-morph";
 import { initialScene, type Scene, sceneAttributes } from "./intro-scene";
 import { isIntroDone, markIntroDone } from "./intro-state";
 import { logotypeCentered } from "./logo-paths";
@@ -10,6 +10,9 @@ import { pieces } from "./logo-pieces";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 const MAX_WAIT = 2500;
+const MORPH = 2.4;
+// Cuando empieza a formarse el isotipo: el símbolo ya está casi terminado.
+const BUILD = MORPH - 0.1;
 // Ancho del dibujo del papagayo en sus propias coordenadas (ver `Bird`).
 const BIRD_WIDTH = 171;
 
@@ -31,8 +34,9 @@ async function pageReady() {
 }
 
 /**
- * Pantalla de carga. El papagayo de los primeros bocetos se simplifica hasta el
- * símbolo, se le suman la E y la P, y el isotipo se despliega en el logotipo.
+ * Pantalla de carga. Una mancha se define hasta el papagayo de los bocetos y se
+ * simplifica en el símbolo; se le suman la E y la P, y el isotipo se despliega en
+ * el logotipo.
  * El conjunto viaja entonces hasta el `logo` y el `bird` de la portada y el telón
  * sube: como coinciden, solo cambia de color al pasar el borde.
  */
@@ -70,7 +74,7 @@ export function Intro({
 			}
 		}
 		function track(key: Exclude<keyof Scene, "landing">) {
-			const value = motionValue(0);
+			const value = motionValue(scene[key]);
 			value.on("change", (latest) => {
 				scene[key] = latest;
 				render();
@@ -98,35 +102,57 @@ export function Intro({
 			const pop = { type: "spring", bounce: 0.4, duration: 0.5 } as const;
 			const appear = { opacity: [0, 1], scale: [0.3, 1] };
 			const build = [
-				animate(track("morph"), BIRD_FINAL, {
-					delay: 0.2,
-					duration: 1.15,
-					ease: "easeInOut",
-				}),
+				animate(
+					track("morph"),
+					// La forma cambia sobre todo entre la mancha y la fase 3; de ahí al
+					// detalle son solo plumas, así que se reparte el tiempo a mano.
+					[BIRD_BLOB, 4, 3, BIRD_DETAILED, BIRD_DETAILED, 3, BIRD_FINAL],
+					{
+						delay: 0.2,
+						duration: MORPH,
+						times: [0, 0.21, 0.36, 0.57, 0.67, 0.82, 1],
+						ease: [
+							"easeIn",
+							"linear",
+							"easeOut",
+							"linear",
+							"easeIn",
+							"easeOut",
+						],
+					},
+				),
 				animate(track("settle"), 1, {
-					delay: 1.05,
+					delay: BUILD,
 					duration: 0.55,
 					ease: EASE,
 				}),
-				animate("[data-pop='e']", appear, { ...pop, delay: 1.3 }),
-				animate("[data-pop='p']", appear, { ...pop, delay: 1.4 }),
+				animate("[data-pop='e']", appear, { ...pop, delay: BUILD + 0.25 }),
+				animate("[data-pop='p']", appear, { ...pop, delay: BUILD + 0.35 }),
 				animate(
 					"[data-pop='registered']",
 					{ opacity: [0, 1] },
-					{ delay: 1.65, duration: 0.2 },
+					{ delay: BUILD + 0.6, duration: 0.2 },
 				),
 				animate(track("flight"), 1, {
-					delay: 1.9,
+					delay: BUILD + 0.85,
 					duration: 0.7,
 					ease: EASE,
 				}),
-				animate(track("open"), 1, { delay: 2, duration: 0.6, ease: EASE }),
-				animate(track("slide"), 1, { delay: 2.25, duration: 0.7, ease: EASE }),
+				animate(track("open"), 1, {
+					delay: BUILD + 0.95,
+					duration: 0.6,
+					ease: EASE,
+				}),
+				animate(track("slide"), 1, {
+					delay: BUILD + 1.2,
+					duration: 0.7,
+					ease: EASE,
+				}),
 				...pieces.spacio.map((_, index) =>
 					animate(`[data-pop='spacio-${index}']`, appear, {
 						...pop,
 						duration: 0.4,
-						delay: 2.5 + index * 0.045,
+						delay: BUILD + 1.45 + index * 0.045,
 					}),
 				),
 			];

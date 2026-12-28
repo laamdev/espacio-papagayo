@@ -1,8 +1,17 @@
-import { birdPath, logotypeCentered, logotypeInline } from "./logo-paths";
+import {
+	birdPath,
+	isotype,
+	logotypeCentered,
+	logotypeInline,
+} from "./logo-paths";
 
-const logotypes = { centered: logotypeCentered, inline: logotypeInline };
+const logotypes = {
+	centered: logotypeCentered,
+	inline: logotypeInline,
+	isotype,
+};
 
-/** Logotipo «Espacio Papagayo». Toma el color del texto. */
+/** Logotipo «Espacio Papagayo», o su isotipo. Toma el color del texto. */
 export function Logotype({
 	variant = "centered",
 	className,
