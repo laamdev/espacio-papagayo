@@ -68,6 +68,8 @@ export async function startCheckout(
 	const params: Stripe.Checkout.SessionCreateParams = {
 		mode: "payment",
 		locale: "es",
+		// El resto de métodos se gestiona desde el panel de Stripe.
+		excluded_payment_method_types: ["bizum"],
 		line_items: [
 			{
 				quantity: 1,

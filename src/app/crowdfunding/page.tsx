@@ -101,7 +101,7 @@ export default function CrowdfundingPage() {
 					<Rewards />
 				</Suspense>
 				<p className="tw-meta text-primary">
-					Pago seguro con Stripe: tarjeta, Bizum, Apple Pay y Google Pay.
+					Pago seguro con Stripe: tarjeta, Apple Pay y Google Pay.
 					<br />
 					¿Dudas? Escríbenos a{" "}
 					<a

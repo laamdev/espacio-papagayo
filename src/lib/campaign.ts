@@ -28,7 +28,7 @@ const campaignSchema = z.object({
 	/** Aportaciones recibidas fuera de la web (en euros), para la barra. */
 	offlineAmount: z.number().int().nonnegative(),
 	offlineBackers: z.number().int().nonnegative(),
-	/** Límites de la aportación libre, en euros. Bizum admite hasta 5.000 €. */
+	/** Límites de la aportación libre, en euros. */
 	freeAmount: z.object({
 		min: z.number().int().positive(),
 		max: z.number().int().positive(),
